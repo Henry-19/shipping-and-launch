@@ -5,22 +5,34 @@ description: >-
   staged rollouts, post-launch monitoring, and instant rollback runbooks. Use when
   deploying a feature, running a release checklist, or rolling out behind feature flags.
 license: MIT
+compatibility: CI/CD pipelines, Docker/Kubernetes/Cloudflare Workers, feature flags
+metadata:
+  author: Henry
+  version: "1.1.0"
+  category: systems-and-backend
+allowed-tools: read_file write_file edit_file run_command
 ---
 
 # Shipping & Launch
 
 ## Overview
-Ensures production releases ship safely behind feature flags with staged traffic ramps, live error-budget monitoring, and a tested rollback path.
+
+Ensures production releases ship safely behind feature flags with staged traffic ramps, live SLO monitoring, and a tested instant rollback path.
+
+Follow `references/shared/git-policy.md` for commits, and see [eval-cases.md](references/eval-cases.md).
 
 ## When to Use
+
 - **Use when:** Preparing a production deploy, launching a risky feature, or planning a staged rollout/rollback.
 - **NOT for:** Building Dockerfiles or CI workflows (use `docker-devops-release-architect`).
 
 ## Core Process
-1. **Pre-Launch Gate:** Confirm production build, DB migrations (expand-and-contract), localhost/staging verification, and rollback command.
-2. **Feature-Flag Lifecycle:** Gate risky changes behind flags; clean up stale flags once 100% rolled out (see `references/eval-cases.md`).
-3. **Staged Rollout:** Deploy canary -> 10% -> 50% -> 100%, watching 5xx rate and p99 latency at each step.
-4. **Rollback Trigger:** If error rate or p99 exceeds threshold, flip kill-switch / redeploy previous immutable artifact immediately.
+
+1. **Pass Pre-Launch Gate:** Confirm production build, expand-and-contract DB migrations, localhost/staging QA (`qa-test-automation-governor`), and a documented rollback command.
+2. **Gate Risky Changes with Feature Flags:** Wrap new/risky paths behind flags with a clear owner and removal date; clean up stale flags after 100% rollout.
+3. **Execute Staged Rollout:** Ramp traffic (`canary -> 10% -> 50% -> 100%`) while monitoring 5xx error rates, p99 latency, and logs (`observability-and-instrumentation`).
+4. **Trigger Instant Rollback on SLO Breach:** If error rate or latency crosses threshold, flip the flag kill-switch or redeploy the previous immutable artifact tag immediately.
+5. **Post-Launch Sign-Off:** Record release version, metrics window, and follow-up cleanup tasks.
 
 ## Common Rationalizations
 
@@ -36,4 +48,4 @@ Ensures production releases ship safely behind feature flags with staged traffic
 
 ## Verification
 
-- [ ] Pre-launch checklist, rollback command, and post-launch SLO window verified (`references/eval-cases.md`).
+- [ ] Pre-launch checklist, rollback command, and post-launch SLO window verified ([eval-cases.md](references/eval-cases.md)).
