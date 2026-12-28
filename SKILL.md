@@ -1,9 +1,6 @@
 ---
 name: shipping-and-launch
-description: >-
-  Governs production releases with pre-launch checklists, feature-flag lifecycles,
-  staged rollouts, post-launch monitoring, and instant rollback runbooks. Use when
-  deploying a feature, running a release checklist, or rolling out behind feature flags.
+description: Governs production launches with pre-launch checks, feature flags, staged rollouts, and rollbacks. Use when deploying or running release checklists.
 license: MIT
 compatibility: CI/CD pipelines, Docker/Kubernetes/Cloudflare Workers, feature flags
 metadata:
